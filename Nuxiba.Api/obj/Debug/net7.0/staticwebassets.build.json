@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "aV7epJjSWBuIMzK6Zh6IsKlK4HaCLXyFRK8MLB+s22Q=",
+  "Source": "Nuxiba.Api",
+  "BasePath": "_content/Nuxiba.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
