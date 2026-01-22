@@ -11,5 +11,6 @@ namespace Nuxiba.Api.Models
 
         [Required]
         public string Login { get; set; } = string.Empty;
+        public int AreaId { get; set; }
     }
 }
