@@ -10,7 +10,7 @@ namespace Nuxiba.Api.Data
         {
         }
 
-        public DbSet<Login> CcLogLogin { get; set; }
-        public DbSet<User> CcUsers { get; set; }
+        public DbSet<Login> Logins { get; set; }
+        public DbSet<User> Users { get; set; }
     }
 }
