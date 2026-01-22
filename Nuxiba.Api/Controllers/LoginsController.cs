@@ -20,7 +20,7 @@ namespace Nuxiba.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Login>>> GetLogins()
         {
-            return await _context.Logins
+            return await _context.CcLogLogin
                 .OrderBy(l => l.Fecha)
                 .ToListAsync();
         }
@@ -29,25 +29,25 @@ namespace Nuxiba.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Login>> CreateLogin(Login login)
         {
-            // 🔹 Validar fecha
+            // Validar fecha
             if (login.Fecha == default)
                 return BadRequest("La fecha es obligatoria.");
 
-            // 🔹 Validar que el usuario exista
-            var userExists = await _context.Users
+            // Validar que el usuario exista
+            var userExists = await _context.CcUsers
                 .AnyAsync(u => u.Id == login.User_id);
 
             if (!userExists)
                 return BadRequest("El usuario no existe.");
 
-            // 🔹 Obtener último movimiento del usuario
-            var lastMovement = await _context.Logins
+            // Obtener último movimiento del usuario
+            var lastMovement = await _context.CcLogLogin
                 .Where(l => l.User_id == login.User_id)
                 .OrderByDescending(l => l.Fecha)
                 .FirstOrDefaultAsync();
 
-            // 🔹 Reglas de negocio login / logout
-            // Login = 1, Logout = 0
+            // Reglas de negocio
+            // TipoMov: 1 = Login, 0 = Logout
 
             if (login.TipoMov == 1 && lastMovement?.TipoMov == 1)
                 return BadRequest("No se puede realizar dos logins consecutivos sin logout.");
@@ -55,7 +55,7 @@ namespace Nuxiba.Api.Controllers
             if (login.TipoMov == 0 && lastMovement?.TipoMov != 1)
                 return BadRequest("No se puede realizar logout sin un login previo.");
 
-            _context.Logins.Add(login);
+            _context.CcLogLogin.Add(login);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetLogins), new { id = login.Id }, login);
@@ -78,11 +78,11 @@ namespace Nuxiba.Api.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteLogin(int id)
         {
-            var login = await _context.Logins.FindAsync(id);
+            var login = await _context.CcLogLogin.FindAsync(id);
             if (login == null)
                 return NotFound();
 
-            _context.Logins.Remove(login);
+            _context.CcLogLogin.Remove(login);
             await _context.SaveChangesAsync();
 
             return NoContent();
